@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-display-latin), var(--font-display-cjk), Georgia, serif;
+  --font-body: var(--font-body-latin), var(--font-body-cjk), system-ui, sans-serif;
+  --color-surface: light-dark(#f7f4ef, #12110f);
+  --color-surface-elevated: light-dark(#ffffff, #1c1a17);
+  --color-ink: light-dark(#1a1714, #f5f0e8);
+  --color-muted: light-dark(#6b6560, #a39e96);
+  --color-accent: light-dark(#c45c26, #e8783a);
+  --color-accent-soft: light-dark(#f0ddd0, #3d2518);
+  --color-line: light-dark(#e5dfd6, #2a2622);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply min-h-dvh antialiased;
+    font-family: var(--font-body);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .lyric-scroll {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-accent) 40%, transparent)
+      transparent;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lyric-scroll {
+    scroll-behavior: auto;
+  }
+}
